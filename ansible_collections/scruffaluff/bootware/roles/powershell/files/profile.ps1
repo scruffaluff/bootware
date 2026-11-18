@@ -708,7 +708,7 @@ function yazi() {
 # Zellij settings
 
 # Disable prompts to integrate with desktop.
-Env:ZELLIJ_DESKTOP_INTEGRATION = 'off'
+$Env:ZELLIJ_DESKTOP_INTEGRATION = 'off'
 
 # Zoxide settings.
 

@@ -71,6 +71,7 @@
     state: directory
   register: helix_temp
   tags:
+    - config
     - install
   when: ansible_facts.system == "Linux"
 
@@ -80,6 +81,7 @@
     path: "{{ helix_temp.path }}"
     state: directory
   tags:
+    - config
     - install
   when: ansible_facts.system == "Linux"
 
@@ -96,6 +98,7 @@
       'https://github.com/zydou/helix/releases/download/v' +
       helix_formula.json.versions.stable + '/' + helix_folder + '.tar.xz' }}
   tags:
+    - config
     - install
   when: ansible_facts.system == "Linux"
 
@@ -235,5 +238,6 @@
     path: "{{ helix_temp.path }}"
     state: absent
   tags:
+    - config
     - install
   when: ansible_facts.system == "Linux"
