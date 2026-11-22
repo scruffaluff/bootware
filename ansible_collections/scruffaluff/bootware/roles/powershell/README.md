@@ -1,6 +1,7 @@
 # Powershell
 
 Ansible role that installs [Powershell](https://microsoft.com/powershell) shell.
+Does not integrate PSGallery since its trust workflow is unreliable.
 
 ## Requirements
 

@@ -1,6 +1,12 @@
 ---
-# Do not integrate PSGallery! Its trust workflow is exceedingly unrealiable on
-# Windows 11.
+- name: Check if PowerShell Core exists for Windows
+  ansible.windows.win_stat:
+    path: C:\Program Files\PowerShell\7\pwsh.exe
+  register: powershell_core_check
+  tags:
+    - install
+  when: ansible_facts.system == "Win32NT"
+
 - name: Get latest PowerShell Core version for Windows
   ansible.windows.win_uri:
     method: GET
@@ -9,26 +15,49 @@
   register: powershell_formula
   tags:
     - install
-  when: ansible_facts.system == "Win32NT"
+  when: ansible_facts.system == "Win32NT" and not powershell_core_check
 
-- name: Install PowerShell Core for Windows
-  ansible.windows.win_package:
-    arguments:
-      - ENABLE_PSREMOTING=1
-      - REGISTER_MANIFEST=1
-    creates_path: "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
-    path: >-
+- name: Create PowerShell temporary directory for Windows
+  ansible.windows.win_file:
+    path: "{{ ansible_facts.env.TEMP }}\\powershell"
+    state: directory
+  tags:
+    - install
+  when: ansible_facts.system == "Win32NT" and not powershell_core_check
+
+- name: Download PowerShell archive for Windows
+  ansible.windows.win_get_url:
+    dest: "{{ ansible_facts.env.TEMP }}\\powershell\\powershell.zip"
+    url: >-
       https://github.com/PowerShell/PowerShell/releases/download/v{{
       powershell_formula.json.versions.stable }}/PowerShell-{{
       powershell_formula.json.versions.stable }}-win-{{
-      powershell_arch[system_architecture] }}.msi
+      powershell_arch[system_architecture] }}.zip
   tags:
     - install
   vars:
     powershell_arch:
       amd64: x64
       arm64: arm64
-  when: ansible_facts.system == "Win32NT"
+  when: ansible_facts.system == "Win32NT" and not powershell_core_check
+
+- name: Decompress PowerShell archive for Windows
+  community.windows.win_unzip:
+    dest: "{{ ansible_facts.env.TEMP }}\\powershell\\powershell"
+    src: "{{ ansible_facts.env.TEMP }}\\powershell\\powershell.zip"
+  tags:
+    - install
+  when: ansible_facts.system == "Win32NT" and not powershell_core_check
+
+- name: Install PowerShell for Windows
+  ansible.windows.win_copy:
+    dest: C:\Program Files\PowerShell\7
+    force: true
+    remote_src: true
+    src: "{{ ansible_facts.env.TEMP }}\\powershell\\powershell"
+  tags:
+    - install
+  when: ansible_facts.system == "Win32NT" and not powershell_core_check
 
 - name: Copy PowerShell settings files for Windows
   ansible.windows.win_copy:

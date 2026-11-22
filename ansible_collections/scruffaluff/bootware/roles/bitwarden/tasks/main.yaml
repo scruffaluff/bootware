@@ -17,8 +17,8 @@
   ansible.builtin.apt:
     deb: >-
       https://github.com/bitwarden/clients/releases/download/desktop-v{{
-      bitwarden_cask.json.version }}/Bitwarden-{{ bitwarden_cask.json.version
-      }}-amd64.deb
+      bitwarden_cask.json.version }}/oss-Bitwarden-{{
+      bitwarden_cask.json.version }}-amd64.deb
   become: true
   tags:
     - install
@@ -32,8 +32,8 @@
     disable_gpg_check: true
     name: >-
       https://github.com/bitwarden/clients/releases/download/desktop-v{{
-      bitwarden_cask.json.version }}/Bitwarden-{{ bitwarden_cask.json.version
-      }}-x86_64.rpm
+      bitwarden_cask.json.version }}/oss-Bitwarden-{{
+      bitwarden_cask.json.version }}-x86_64.rpm
   become: true
   tags:
     - install

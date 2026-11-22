@@ -45,6 +45,18 @@
     - system_libc == "gnu" or system_architecture == 'amd64'
     - not system_install or bat_linux is failed
 
+- name: Set Bat temporary directory permissions for Linux
+  ansible.builtin.file:
+    mode: "755"
+    path: "{{ bat_temp.path }}"
+    state: directory
+  tags:
+    - install
+  when:
+    - ansible_facts.system == "Linux"
+    - system_libc == "gnu" or system_architecture == 'amd64'
+    - not system_install or bat_linux is failed
+
 - name: Download Bat for Linux
   ansible.builtin.unarchive:
     dest: "{{ bat_temp.path }}"
