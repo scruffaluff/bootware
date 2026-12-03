@@ -3,9 +3,15 @@
 // For more information, visit
 // https://zellij.dev/documentation/configuration.
 
+attach_to_session true
+attention {
+    enabled false
+}
 default_layout "layout"
 default_mode "locked"
 default_shell "{{ user_shell_executable | replace(backslash, '/') }}"
+explicit_theme_hue "light"
+focus_follows_mouse true
 
 keybinds clear-defaults=true {
     shared_except "locked" "entersearch" {
@@ -197,24 +203,35 @@ keybinds clear-defaults=true {
 }
 
 mirror_session true
+mouse_click_through true
+on_quit "quit"
 pane_frame_style "full"
-session_serialization false
 serialize_pane_viewport false
+session_serialization false
 show_release_notes false
+show_setup_screen false
 show_startup_tips false
 styled_underlines true
+swap_layout_notification false
 
 terminal {
+    bell "none"
     cursor_style "bar"
     font "{{ zellij_font_code }}"
     font_size {{ zellij_font_size }}
+    macos_option_as_alt "both"
     theme "solarized-light"
 }
 
 theme "solarized-light"
+theme_dark "solarized-dark"
+theme_light "solarized-light"
 
 ui {
     pane_frames {
         rounded_corners true
     }
 }
+
+visual_bell false
+web_sharing "disabled"

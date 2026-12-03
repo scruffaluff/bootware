@@ -422,6 +422,12 @@ if test -n $tty; and type -q fzf
     bind \cf fzf-path-widget
 end
 
+# Go settings.
+
+# Set Go workspace to hidden folder.
+set --export GOPATH "$HOME/.go"
+prepend-paths "$GOPATH/bin"
+
 # Helix settings.
 
 # Set default editor to Helix if available.

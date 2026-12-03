@@ -80,7 +80,12 @@ jobs:
         run: >-
           curl -LSfs https://scruffaluff.github.io/picoware/install/just.sh | sh
           -s -- --global
-      - name: Run CI workflow commands
+      - if: ${{ runner.os == 'Windows' }}
+        name: Run CI workflow commands
+        run: just ci
+        shell: powershell
+      - if: ${{ runner.os != 'Windows' }}
+        name: Run CI workflow commands
         run: just ci
       - if: ${{ always() && inputs.debug }}
         name: Launch Tmate session if debug enabled

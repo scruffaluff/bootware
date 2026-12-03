@@ -748,6 +748,12 @@ if $nu.is-interactive and (which fzf | is-not-empty) {
     }
 }
 
+# Go settings.
+
+# Set Go workspace to hidden folder.
+$env.GOPATH = $"($nu.home-dir)/.go"
+prepend-paths $"($env.GOPATH)/bin"
+
 # Helix settings.
 
 # Set default editor to Helix if available.

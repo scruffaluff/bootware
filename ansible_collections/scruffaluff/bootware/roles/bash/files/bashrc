@@ -314,6 +314,12 @@ if [[ -n "${tty}" && -x "$(command -v fzf)" ]]; then
   bind -x '"\C-f": fzf-path-widget'
 fi
 
+# Go settings.
+
+# Set Go workspace to hidden folder.
+export GOPATH="${HOME}/.go"
+prepend-paths "${GOPATH}/bin"
+
 # Helix settings.
 
 # Set default editor to Helix if available.

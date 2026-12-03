@@ -314,6 +314,12 @@ if ($Tty) {
     Import-Module -ErrorAction SilentlyContinue posh-git
 }
 
+# Go settings.
+
+# Set Go workspace to hidden folder.
+$Env:GOPATH = "$HOME/.go"
+prepend-paths "$Env:GOPATH/bin"
+
 # Helix settings.
 
 # Set default editor to Helix if available.
