@@ -533,6 +533,8 @@ export ZELLIJ_DESKTOP_INTEGRATION='off'
 
 # Zoxide settings.
 
+# Disable Zoxide messages about last line requirements.
+export _ZO_DOCTOR='false'
 # Disable Zoxide directory preview window.
 export _ZO_FZF_OPTS="${FZF_BASE_OPTS} --preview-window hidden"
 

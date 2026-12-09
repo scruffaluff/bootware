@@ -9,13 +9,14 @@ import re
 from subprocess import CalledProcessError
 from typing import TYPE_CHECKING, Any
 
+# Ty incorrectly thinks all the lldb import are missing.
 from lldb import (
-    SBCommandReturnObject,
-    SBDebugger,
-    SBExecutionContext,
-    SBFrame,
-    SBValue,
-    eReturnStatusFailed,
+    SBCommandReturnObject,  # ty: ignore[missing-module-member]
+    SBDebugger,  # ty: ignore[missing-module-member]
+    SBExecutionContext,  # ty: ignore[missing-module-member]
+    SBFrame,  # ty: ignore[missing-module-member]
+    SBValue,  # ty: ignore[missing-module-member]
+    eReturnStatusFailed,  # ty: ignore[missing-module-member]
 )
 
 import plotrc
