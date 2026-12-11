@@ -14,7 +14,7 @@ dev = [
   "ansible-lint~=26.10;sys_platform!='windows'",
   "pytest~=9.1",
   "ruff~=0.17.0",
-  "ty~=1.0",
+  "ty~=1.4",
   "yamllint~=1.38",
 ]
 

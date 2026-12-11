@@ -15,6 +15,7 @@
       "ctrl-alt-c": "project_panel::CollapseAllEntries",
       "ctrl-alt-p": "settings_profile_selector::Toggle",
       "ctrl-shift-a": "workspace::ToggleLeftDock",
+      "ctrl-shift-b": "editor::ViewBookmarks",
       "ctrl-shift-d": "debug_panel::ToggleFocus",
       "ctrl-shift-down": "workspace::SwapPaneLeft",
       "ctrl-shift-e": "project_panel::ToggleFocus",
@@ -63,6 +64,7 @@
       "ctrl-\\": "pane::SplitAndMoveRight",
       "ctrl-]": "pane::GoForward",
       "ctrl-a": "editor::MoveToBeginningOfLine",
+      "ctrl-b": "editor::ToggleBookmark",
       "ctrl-down": "editor::AddSelectionBelow",
       "ctrl-e": "editor::MoveToEndOfLine",
       "ctrl-enter": "editor::NewlineBelow",
@@ -134,6 +136,10 @@
     "bindings": {
       "{{ zed_ctrl_key }}-b": null,
       "{{ zed_ctrl_key }}-j": null,
+      "ctrl-alt-o": "projects::OpenRecent",
+      "ctrl-alt-r": [
+        "projects::OpenRemote", { "from_existing_connection": false }
+      ],
       "ctrl-shift-r": "workspace::ToggleRightDock"
     },
     "context": "Workspace"

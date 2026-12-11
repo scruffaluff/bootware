@@ -79,7 +79,8 @@ apk() {
   envsubst '${version}' < data/templates/APKBUILD.tmpl > "${build}/APKBUILD"
 
   (cd "${build}" && abuild checksum && abuild -r)
-  mv "${HOME}/packages/tmp/$(uname -m)/bootware-${version}-r0.apk" build/dist/
+  mv "${HOME}/.local/share/abuild/tmp/$(uname -m)/bootware-${version}-r0.apk" \
+    build/dist/
   checksum "build/dist/bootware-${version}-r0.apk"
   rm -fr "${build}"
 }

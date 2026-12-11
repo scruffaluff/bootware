@@ -4,7 +4,7 @@ ARG TARGETARCH
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Install Curl and Sudo.
-RUN apt-get update --ignore-missing && apt-get install --quiet --yes curl sudo
+RUN apt-get update --ignore-missing && apt-get install --quiet --yes curl python3 sudo
 
 # Create non-priviledged user and grant user passwordless sudo.
 RUN useradd --create-home --no-log-init debian \

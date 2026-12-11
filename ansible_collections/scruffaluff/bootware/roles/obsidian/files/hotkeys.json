@@ -23,6 +23,18 @@
       "modifiers": ["Ctrl", "Shift"]
     }
   ],
+  "bookmarks:bookmark-current-section": [
+    {
+      "key": "B",
+      "modifiers": ["Ctrl"]
+    }
+  ],
+  "bookmarks:open": [
+    {
+      "key": "B",
+      "modifiers": ["Ctrl", "Shift"]
+    }
+  ],
   "command-palette:open": [
     {
       "key": "P",

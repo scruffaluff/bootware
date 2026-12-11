@@ -2,8 +2,7 @@ FROM docker.io/alpine:3
 
 ARG TARGETARCH
 
-# Install Bash, Curl, and Doas.
-RUN apk update && apk add curl doas
+RUN apk update && apk add curl doas python3
 
 # Create non-priviledged user and grant user passwordless doas.
 #

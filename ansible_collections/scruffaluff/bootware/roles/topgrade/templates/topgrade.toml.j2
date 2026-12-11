@@ -7,6 +7,7 @@
 greedy_cask = true
 
 [misc]
+ask_retry = false
 assume_yes = true
 {% if ansible_facts.system == "Darwin" %}
 disable = [
@@ -71,11 +72,9 @@ disable = [
 {% endfor %}
 ]
 {% endif %}
-no_retry = true
-no_self_update = true
 notify_each_step = false
-skip_notify = true
-{% if ansible_facts.system == "Darwin" %}
+notify_end = "never"
+{% if ansible_facts.system == "Darwin" and not topgrade_quarantine %}
 
 [post_commands]
 "Unquarantine Casks" = "sudo xattr -cr /Applications"

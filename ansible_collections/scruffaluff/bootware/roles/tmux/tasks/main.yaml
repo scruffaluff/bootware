@@ -1,6 +1,4 @@
 ---
-# TODO: Add Tmate when it is available on stable Alpine. Check
-# https://pkgs.alpinelinux.org/packages?name=tmate for status.
 - name: Install Tmux for Alpine
   become: true
   community.general.apk:
@@ -23,9 +21,7 @@
 
 - name: Install Tmux for Linux
   ansible.builtin.package:
-    name:
-      - tmate
-      - tmux
+    name: tmux
   become: true
   tags:
     - install
@@ -38,9 +34,7 @@
   become: "{{ system_install }}"
   become_user: "{{ brew_user }}"
   community.general.homebrew:
-    name:
-      - tmate
-      - tmux
+    name: tmux
   tags:
     - install
   when: ansible_facts.system == "Darwin"

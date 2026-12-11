@@ -6,9 +6,8 @@ ARG TARGETARCH
 # errors.
 RUN printf '[options]\nDisableSandbox\n' >> /etc/pacman.conf
 
-# Install Curl and Sudo.
 RUN pacman --noconfirm --refresh --sync --sysupgrade \
-    && pacman --noconfirm --sync curl sudo
+    && pacman --noconfirm --sync curl python sudo
 
 # Create non-priviledged user and grant user passwordless sudo.
 RUN useradd --create-home --no-log-init arch \

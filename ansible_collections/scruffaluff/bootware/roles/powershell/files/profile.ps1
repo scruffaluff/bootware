@@ -373,7 +373,7 @@ function uvx() {
 }
 
 # Prevent newer Marimo version messages.
-$Env:MARIMO_SKIP_UPDATE_CHECK = '1'
+$Env:MARIMO_SERVER_SKIP_UPDATE_CHECK = '1'
 # Make Poetry create virtual environments inside projects.
 $Env:POETRY_VIRTUALENVS_IN_PROJECT = 'true'
 # Disable Python history.

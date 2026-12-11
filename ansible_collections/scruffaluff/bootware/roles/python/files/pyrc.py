@@ -247,6 +247,8 @@ def drop_tokens(tokens: list[str], line: str) -> str:
 @functools.cache
 def dyport(name: str) -> ModuleType:
     """Import library and install if necessary."""
+    for path in os.environ.get("PYRC_PATH", "").split(":"):
+        sys.path.append(path)
     version = f"{sys.version_info.major}.{sys.version_info.minor}"
     target = str(Path.home() / f".config/pyrc/venv/python{version}")
     if target not in sys.path:

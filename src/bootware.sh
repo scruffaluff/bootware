@@ -387,6 +387,8 @@ bootstrap() {
   export ANSIBLE_PIPELINING='false'
   # Disable warnings about implicit Python interpreter selection.
   export ANSIBLE_PYTHON_INTERPRETER='auto_silent'
+  # Disable TTY to avoid junk after JSON data warnings.
+  export ANSIBLE_SSH_USETTY='false'
   # Disable Python buffering to ensure realtime stdout for MacOS.
   export PYTHONUNBUFFERED='1'
   # Add Ansible Uv tool binaries to system path.
@@ -855,7 +857,7 @@ setup() {
   # Install Ansible with extra packages.
   if ! uv tool list | grep -q 'ansible'; then
     log 'Installing Ansible.'
-    uv tool install --python 3.14 --with tomlkit --with-executables-from ansible-core ansible
+    uv tool install --python 3.15 --with tomlkit --with-executables-from ansible-core ansible
     log "Installed $(ansible --version)."
   fi
 

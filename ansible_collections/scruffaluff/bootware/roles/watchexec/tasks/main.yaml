@@ -9,6 +9,13 @@
     - install
   when: ansible_facts.system in ["Darwin", "Linux"]
 
+# TODO: Remove once latest Watchexec release includes assets.
+- name: Pin Watchexec version
+  ansible.builtin.set_fact:
+    watchexec_formula: >-
+      {{ watchexec_formula | combine({"json": {"versions": {"stable":
+      "2.8.0"}}}, recursive=True) }}
+
 - name: Create Watchexec temporary directory for Unix
   ansible.builtin.tempfile:
     state: directory
