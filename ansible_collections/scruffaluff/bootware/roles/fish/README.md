@@ -8,12 +8,7 @@ None.
 
 ## Role Variables
 
-Role variables are listed below with defaults.
-
-```yaml
-fish_plugins:
-  - edc/bass
-```
+None.
 
 ## Dependencies
 

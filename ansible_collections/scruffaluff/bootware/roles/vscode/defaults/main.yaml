@@ -2,19 +2,6 @@
 vscode_arch_:
   amd64: x64
   arm64: arm64
-vscode_chrome_path_linux_:
-  apk: /usr/bin/chromium
-  apt: /usr/bin/google-chrome
-  dnf: /usr/bin/google-chrome
-  pacman: /usr/sbin/chromium
-vscode_chrome_path_:
-  Darwin: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
-  FreeBSD: /usr/local/bin/chrome
-  Linux: >-
-    {{ vscode_chrome_path_linux_.get(system_pkg_mgr, '/usr/bin/google-chrome')
-    }}
-  Win32NT: >-
-    {{ (scoop_path | replace(backslash, '/')) + '/shims/chrome.exe' }}
 vscode_oss_extensions_:
   - 13xforever.language-x86-64-assembly
   - alefragnani.bookmarks
@@ -31,7 +18,6 @@ vscode_oss_extensions_:
   - dnut.rewrap-revived
   - elijah-potter.harper
   - esbenp.prettier-vscode
-  - firefox-devtools.vscode-firefox-debug
   - foxundermoon.shell-format
   - james-yu.latex-workshop
   - leanprover.lean4
@@ -85,7 +71,6 @@ vscode_remote_extensions_: >-
 
 vscode_ai: "{{ ai }}"
 vscode_arch: "{{ vscode_arch_[system_architecture] }}"
-vscode_chrome_path: "{{ vscode_chrome_path_[ansible_facts.system] }}"
 vscode_ctrl_key: "{{ 'cmd' if ansible_facts.system == 'Darwin' else 'ctrl' }}"
 vscode_extensions: >-
   {{ vscode_oss_extensions_ if ansible_facts.system == 'FreeBSD' else

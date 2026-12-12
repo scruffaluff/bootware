@@ -25,6 +25,7 @@ see the commit logs. The format is based on
 
 ### Removed
 
+- Bass plugin for Fish.
 - Roles command dependency on copy of repository.
 
 ## 0.10.4 - 2026-06-02
@@ -589,7 +590,7 @@ see the commit logs. The format is based on
 
 - Ansible check command line flag.
 - Arm Linux support.
-- Bass package manager for Fish.
+- Fisher package manager for Fish.
 - Digital Ocean Bash and Fish completion.
 - Fish completion script.
 - Linux Snap and AppImage support.

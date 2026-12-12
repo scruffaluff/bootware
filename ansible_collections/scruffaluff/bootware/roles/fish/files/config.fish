@@ -196,18 +196,6 @@ function prepend-paths
     end
 end
 
-# Source Bash files if they exist.
-#
-# Flags:
-#   -f: Check if file exists and is a regular file.
-function source-bash-files
-    for inode in $argv
-        if test -f $inode
-            bass source $inode
-        end
-    end
-end
-
 # Source shell files if they exist.
 #
 # Flags:
@@ -722,10 +710,4 @@ set --erase tty
 # User settings.
 
 # Load user aliases, secrets, and variables.
-#
-# Flags:
-#   -q: Only check for exit status by supressing output.
-if type -q bass
-    source-bash-files "$HOME/.env" "$HOME/.secret"
-end
 source-files "$HOME/.env.fish" "$HOME/.secret.fish"

@@ -168,6 +168,15 @@ def arec(
     )
 
 
+def cache_path() -> Path:
+    """Find application cache path."""
+    if sys.platform == "darwin":
+        return Path.home() / "Library/Caches/pyrc"
+    if sys.platform == "win32":
+        return Path.home() / "AppData/Local/pyrc"
+    return Path.home() / ".cache/pyrc"
+
+
 def cat(object_: Any, regex: str | None = None) -> None:
     """Print object catalog with default pager."""
     regex = ".*" if regex is None else regex
@@ -250,7 +259,7 @@ def dyport(name: str) -> ModuleType:
     for path in os.environ.get("PYRC_PATH", "").split(":"):
         sys.path.append(path)
     version = f"{sys.version_info.major}.{sys.version_info.minor}"
-    target = str(Path.home() / f".config/pyrc/venv/python{version}")
+    target = str(cache_path() / f"venv/python{version}")
     if target not in sys.path:
         sys.path.append(target)
         importlib.invalidate_caches()
@@ -258,23 +267,27 @@ def dyport(name: str) -> ModuleType:
     try:
         library = importlib.import_module(name)
     except ModuleNotFoundError:
-        package = name.split(".", maxsplit=1)[0]
-        subprocess.run(
-            [
-                "uv",
-                "--no-config",
-                "pip",
-                "install",
-                "--python",
-                version,
-                "--target",
-                target,
-                package,
-            ],
-            check=True,
-        )
-        importlib.invalidate_caches()
-        library = importlib.import_module(name)
+        install = os.environ.get("PYRC_INSTALL", "true").lower()
+        if install in ["1", "t", "y", "true", "yes"]:
+            package = name.split(".", maxsplit=1)[0]
+            subprocess.run(
+                [
+                    "uv",
+                    "--no-config",
+                    "pip",
+                    "install",
+                    "--python",
+                    version,
+                    "--target",
+                    target,
+                    package,
+                ],
+                check=True,
+            )
+            importlib.invalidate_caches()
+            library = importlib.import_module(name)
+        else:
+            raise
     return library
 
 
