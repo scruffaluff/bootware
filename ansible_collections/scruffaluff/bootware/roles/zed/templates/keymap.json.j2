@@ -109,6 +109,14 @@
   {
     "bindings": {
       "ctrl-n": "project_panel::NewFile",
+      "ctrl-alt-down": [
+        "action::Sequence",
+        ["menu::SelectNext", "project_panel::Open"]
+      ],
+      "ctrl-alt-up": [
+        "action::Sequence",
+        ["menu::SelectPrevious", "project_panel::Open"]
+      ],
       "ctrl-shift-n": "project_panel::NewDirectory"
     },
     "context": "ProjectPanel"
@@ -136,9 +144,17 @@
     "bindings": {
       "{{ zed_ctrl_key }}-b": null,
       "{{ zed_ctrl_key }}-j": null,
+      "ctrl-alt-down": [
+        "action::Sequence",
+        ["project_panel::ToggleFocus", "menu::SelectNext", "project_panel::Open"]
+      ],
       "ctrl-alt-o": "projects::OpenRecent",
       "ctrl-alt-r": [
         "projects::OpenRemote", { "from_existing_connection": false }
+      ],
+      "ctrl-alt-up": [
+        "action::Sequence",
+        ["project_panel::ToggleFocus", "menu::SelectPrevious", "project_panel::Open"]
       ],
       "ctrl-shift-r": "workspace::ToggleRightDock"
     },

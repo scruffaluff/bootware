@@ -172,26 +172,10 @@
       shell: bash
     - dest: "{{ fish_completion }}/uv.fish"
       shell: fish
-    - dest: "{{ nushell_autoload }}/uv.nu"
-      shell: nushell
   tags:
     - completion
     - install
   when: ansible_facts.system != "Win32NT"
-
-- name: Create Uv Nushell shell completions for Windows
-  # Using "WriteAllLines" to avoid the Byte Order Mark (BOM) that PowerShell 5
-  # prepends to outputs redirected to files.
-  ansible.windows.win_shell: |
-    $Text = uv --generate-shell-completion nushell
-    [System.IO.File]::WriteAllLines("{{ nushell_autoload }}/uv.nu", $Text)
-  changed_when: true
-  environment:
-    Path: "{{ env_path }}"
-  tags:
-    - completion
-    - install
-  when: ansible_facts.system == "Win32NT"
 
 - name: Create Uv PowerShell completions for Windows
   # Using "WriteAllLines" to avoid the Byte Order Mark (BOM) that PowerShell 5
