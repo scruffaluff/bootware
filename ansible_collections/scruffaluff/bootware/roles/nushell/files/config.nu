@@ -425,7 +425,7 @@ def fish-complete [place: record] {
     let expands = $expands | where {|expand| $expand.full != null }
 
     fish --command $"complete \"--do-complete=($command)\""
-    | from tsv --flexible --noheaders --no-infer
+    | from tsv --flexible --noheaders
     | rename value description
     | update value {|row|
         mut value = $row.value
