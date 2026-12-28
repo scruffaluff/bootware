@@ -100,9 +100,7 @@
 - name: Install Yazi for Windows
   community.windows.win_scoop:
     global: "{{ system_install }}"
-    name:
-      - file
-      - yazi
+    name: yazi
   tags:
     - install
   when: ansible_facts.system == "Win32NT"
