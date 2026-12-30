@@ -1,4 +1,17 @@
 ---
+- name: Install RClone for Alpine
+  become: true
+  community.general.apk:
+    name: rclone
+    repository: http://dl-cdn.alpinelinux.org/alpine/edge/community
+    state: latest
+    update_cache: true
+  tags:
+    - install
+  when:
+    - system_install
+    - system_pkg_mgr == "apk"
+
 - name: Install RClone for FreeBSD
   become: true
   community.general.pkgng:
@@ -9,16 +22,70 @@
     - system_install
     - ansible_facts.system == "FreeBSD"
 
-- name: Install RClone for Linux
-  ansible.builtin.package:
-    name: rclone
-    state: present
-  become: true
+# TODO: Renable when Rclone package in most distributions reaches version 1.76.1.
+# - name: Install RClone for Linux
+#   ansible.builtin.package:
+#     name: rclone
+#     state: present
+#   become: true
+#   tags:
+#     - install
+#   when:
+#     - system_install
+#     - ansible_facts.system == "Linux"
+
+- name: Create RClone temporary directory for Unix
+  ansible.builtin.tempfile:
+    state: directory
+  register: rclone_temp
   tags:
     - install
   when:
-    - system_install
     - ansible_facts.system == "Linux"
+    - system_pkg_mgr != "apk"
+
+- name: Get latest RClone version for Linux
+  ansible.builtin.uri:
+    method: GET
+    return_content: true
+    url: https://formulae.brew.sh/api/formula/rclone.json
+  register: rclone_formula
+  tags:
+    - install
+  when:
+    - ansible_facts.system == "Linux"
+    - system_pkg_mgr != "apk"
+
+- name: Download RClone for Linux
+  ansible.builtin.unarchive:
+    dest: "{{ rclone_temp.path }}"
+    mode: "777"
+    remote_src: true
+    src: >-
+      https://github.com/rclone/rclone/releases/download/v{{
+      rclone_formula.json.versions.stable }}/rclone-v{{
+      rclone_formula.json.versions.stable }}-linux-{{ system_architecture }}.zip
+  tags:
+    - install
+  when:
+    - ansible_facts.system == "Linux"
+    - system_pkg_mgr != "apk"
+
+- name: Install RClone for Linux
+  ansible.builtin.copy:
+    dest: "{{ bin_path }}/rclone"
+    force: true
+    mode: "755"
+    remote_src: true
+    src: >-
+      {{ rclone_temp.path }}/rclone-v{{ rclone_formula.json.versions.stable
+      }}-linux-{{ system_architecture }}/rclone
+  become: "{{ system_install }}"
+  tags:
+    - install
+  when:
+    - ansible_facts.system == "Linux"
+    - system_pkg_mgr != "apk"
 
 - name: Install RClone for MacOS
   become: "{{ system_install }}"
